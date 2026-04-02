@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSarthi - AI Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="crop.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-leaf"></i></span>
+                Agro<span class="logo-accent">Sarthi</span>
+            </a>
+            <div class="nav-status">
+                <a href="crop.html" class="nav-link-pill">
+                    <i class="fas fa-seedling"></i>
+                    <span>Crop Recommender</span>
+                </a>
+                <div class="divider-dot"></div>
+                <div class="lang-badge-nav">
+                    <i class="fas fa-language"></i>
+                    <span id="activeLangBadge">English</span>
+                </div>
+                <div class="divider-dot"></div>
+                <span class="status-dot"></span>
+                <span>Assistant Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CHAT LAYOUT -->
+    <div class="chat-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="bot-avatar">
+                    <img src="images/bot-avatar.svg" alt="AgroSarthi Bot">
+                </div>
+                <h3>AgroSarthi</h3>
+                <p>Your AI Farming Assistant</p>
+            </div>
+
+            <div class="quick-topics">
+                <p class="topics-label">Quick Topics</p>
+                <button class="topic-btn"
+                    data-msg-en="Which crop should I grow this season?"
+                    data-msg-hi="इस मौसम में मुझे कौन सी फसल उगानी चाहिए?"
+                    data-msg-mr="या हंगामात मी कोणते पीक घ्यावे?">
+                    <i class="fas fa-seedling"></i> <span class="topic-label-en">Crop Advice</span><span class="topic-label-hi" style="display:none">फसल सलाह</span><span class="topic-label-mr" style="display:none">पीक सल्ला</span>
+                </button>
+                <button class="topic-btn"
+                    data-msg-en="How do I treat pest infestation on my crops?"
+                    data-msg-hi="मेरी फसल में कीड़े लग गए हैं, क्या करूँ?"
+                    data-msg-mr="माझ्या पिकावर किडे लागले आहेत, काय करू?">
+                    <i class="fas fa-bug"></i> <span class="topic-label-en">Pest Control</span><span class="topic-label-hi" style="display:none">कीट नियंत्रण</span><span class="topic-label-mr" style="display:none">कीड नियंत्रण</span>
+                </button>
+                <button class="topic-btn"
+                    data-msg-en="What fertilizer should I use for wheat?"
+                    data-msg-hi="गेहूं के लिए कौन सा खाद डालना चाहिए?"
+                    data-msg-mr="गव्हासाठी कोणते खत वापरावे?">
+                    <i class="fas fa-flask"></i> <span class="topic-label-en">Fertilizers</span><span class="topic-label-hi" style="display:none">उर्वरक</span><span class="topic-label-mr" style="display:none">खते</span>
+                </button>
+                <button class="topic-btn"
+                    data-msg-en="How to improve soil health?"
+                    data-msg-hi="मिट्टी की सेहत कैसे सुधारें?"
+                    data-msg-mr="जमिनीचे आरोग्य कसे सुधारावे?">
+                    <i class="fas fa-mountain"></i> <span class="topic-label-en">Soil Health</span><span class="topic-label-hi" style="display:none">मिट्टी स्वास्थ्य</span><span class="topic-label-mr" style="display:none">माती आरोग्य</span>
+                </button>
+                <button class="topic-btn"
+                    data-msg-en="What is the best irrigation method for rice?"
+                    data-msg-hi="धान के लिए सबसे अच्छी सिंचाई विधि कौन सी है?"
+                    data-msg-mr="भाताला सर्वोत्तम सिंचन पद्धत कोणती?">
+                    <i class="fas fa-tint"></i> <span class="topic-label-en">Irrigation</span><span class="topic-label-hi" style="display:none">सिंचाई</span><span class="topic-label-mr" style="display:none">सिंचन</span>
+                </button>
+                <button class="topic-btn"
+                    data-msg-en="How to protect crops from heavy rainfall?"
+                    data-msg-hi="भारी बारिश से फसल को कैसे बचाएं?"
+                    data-msg-mr="जास्त पावसापासून पीक कसे वाचवावे?">
+                    <i class="fas fa-cloud-rain"></i> <span class="topic-label-en">Weather Tips</span><span class="topic-label-hi" style="display:none">मौसम सुझाव</span><span class="topic-label-mr" style="display:none">हवामान टिप्स</span>
+                </button>
+            </div>
+
+            <div class="lang-switcher">
+                <p class="topics-label">Language / भाषा / भाषा</p>
+                <div class="lang-switch-group">
+                    <button class="lang-switch-btn active" data-lang="English">EN</button>
+                    <button class="lang-switch-btn" data-lang="Hindi">हि</button>
+                    <button class="lang-switch-btn" data-lang="Marathi">म</button>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="clear-chat-btn" id="clearChatBtn">
+                    <i class="fas fa-trash-alt"></i> Clear Chat
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat -->
+        <main class="chat-main">
+
+            <!-- Messages -->
+            <div class="messages-area" id="messagesArea">
+                <!-- Welcome message injected by JS -->
+            </div>
+
+            <!-- Typing indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="bot-bubble-wrap">
+                    <div class="msg-avatar bot-avatar-sm">
+                        <img src="images/bot-avatar.svg" alt="bot">
+                    </div>
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="input-bar">
+                <div class="input-wrap">
+                    <textarea
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Ask anything about farming… (e.g. mere tamatar mein kida lag gaya)"
+                        rows="1"
+                        maxlength="1000"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="input-hint">Supports Hindi, Marathi & English</p>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

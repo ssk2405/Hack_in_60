@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSarthi - Crop Schedule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="schedule.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="crop.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-leaf"></i></span>
+                Agro<span class="logo-accent">Sarthi</span>
+            </a>
+            <a href="crop.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Recommendations</span>
+            </a>
+            <div class="nav-right-group">
+                <div class="lang-badge-wrap">
+                    <i class="fas fa-language"></i>
+                    <span id="langBadge">English</span>
+                </div>
+                <a href="chatbot.html" class="chat-nav-btn">
+                    <i class="fas fa-comments"></i>
+                    <span>AI Assistant</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Cultivation Plan</span>
+            </div>
+            <h1 class="hero-title">
+                Your <span class="highlight" id="cropNameHero">Crop</span> Schedule
+            </h1>
+            <p class="hero-subtitle">Step-by-step cultivation plan tailored to your soil and climate conditions</p>
+        </div>
+    </section>
+
+    <!-- CROP SELECTOR -->
+    <section class="crop-selector-section">
+        <div class="container">
+            <div class="crop-selector-card" id="cropSelectorCard">
+                <div class="selector-header">
+                    <i class="fas fa-seedling"></i>
+                    <div>
+                        <h3>Select a Crop to Plan</h3>
+                        <p>Choose from your recommended crops to generate a detailed schedule</p>
+                    </div>
+                </div>
+                <div class="crop-chips" id="cropChips">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOADING STATE -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-box">
+            <div class="loading-ring"></div>
+            <div class="loading-leaf"><i class="fas fa-leaf"></i></div>
+            <p>Generating your cultivation plan...</p>
+            <span>Analyzing soil & climate data</span>
+        </div>
+    </div>
+
+    <!-- SCHEDULE CONTENT -->
+    <section class="schedule-section" id="scheduleSection">
+        <div class="container">
+
+            <!-- Plan Header -->
+            <div class="plan-header" id="planHeader">
+                <div class="plan-crop-info">
+                    <div class="plan-crop-icon" id="planCropIcon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h2 id="planCropName">Crop Plan</h2>
+                        <p id="planConditions">Based on your soil and climate data</p>
+                    </div>
+                </div>
+                <div class="plan-stats" id="planStats">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Phase Timeline -->
+            <div class="timeline-nav" id="timelineNav">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Steps -->
+            <div class="steps-container" id="stepsContainer">
+                <!-- Populated by JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ERROR STATE -->
+    <div class="error-state" id="errorState">
+        <div class="error-box">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>Could not load schedule</h3>
+            <p id="errorMsg">Something went wrong. Please try again.</p>
+            <a href="crop.html" class="retry-link">
+                <i class="fas fa-arrow-left"></i> Back to Recommendations
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo"><i class="fas fa-leaf"></i> Agro<span>Sarthi</span></span>
+            <p>© 2026 AgroSarthi. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="schedule.js"></script>
+</body>
+</html>
